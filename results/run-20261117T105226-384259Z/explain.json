@@ -1,0 +1,4922 @@
+[
+  {
+    "workload": "hit",
+    "key": 11654,
+    "query": {
+      "order_item_id": 11654
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "order_item_id": {
+            "$eq": 11654
+          }
+        },
+        "direction": "forward"
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 1,
+      "executionTimeMillis": 5,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 10000,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 6,
+        "works": 10001,
+        "advanced": 1,
+        "needTime": 9999,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "order_item_id": {
+              "$eq": 11654
+            }
+          },
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 6,
+          "works": 10001,
+          "advanced": 1,
+          "needTime": 9999,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "direction": "forward",
+          "docsExamined": 10000
+        }
+      }
+    },
+    "size": 10000,
+    "block": 1,
+    "condition": "baseline",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    ]
+  },
+  {
+    "workload": "miss",
+    "key": 360681,
+    "query": {
+      "order_item_id": 360681
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "order_item_id": {
+            "$eq": 360681
+          }
+        },
+        "direction": "forward"
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 0,
+      "executionTimeMillis": 5,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 10000,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 0,
+        "executionTimeMillisEstimate": 3,
+        "works": 10001,
+        "advanced": 0,
+        "needTime": 10000,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "order_item_id": {
+              "$eq": 360681
+            }
+          },
+          "nReturned": 0,
+          "executionTimeMillisEstimate": 3,
+          "works": 10001,
+          "advanced": 0,
+          "needTime": 10000,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "direction": "forward",
+          "docsExamined": 10000
+        }
+      }
+    },
+    "size": 10000,
+    "block": 1,
+    "condition": "baseline",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    ]
+  },
+  {
+    "workload": "hit",
+    "key": 11654,
+    "query": {
+      "order_item_id": 11654
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "order_item_id": 1
+          },
+          "indexName": "order_item_id_index",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "order_item_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "order_item_id": [
+              "[11654, 11654]"
+            ]
+          }
+        }
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 1,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 1,
+      "totalDocsExamined": 1,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 0,
+        "works": 2,
+        "advanced": 1,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 0,
+          "works": 2,
+          "advanced": 1,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "docsExamined": 1,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 1,
+            "executionTimeMillisEstimate": 0,
+            "works": 2,
+            "advanced": 1,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "keyPattern": {
+              "order_item_id": 1
+            },
+            "indexName": "order_item_id_index",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "order_item_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "order_item_id": [
+                "[11654, 11654]"
+              ]
+            },
+            "keysExamined": 1,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    },
+    "size": 10000,
+    "block": 1,
+    "condition": "indexed",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "order_item_id": 1
+        },
+        "name": "order_item_id_index"
+      }
+    ]
+  },
+  {
+    "workload": "miss",
+    "key": 360681,
+    "query": {
+      "order_item_id": 360681
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "order_item_id": 1
+          },
+          "indexName": "order_item_id_index",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "order_item_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "order_item_id": [
+              "[360681, 360681]"
+            ]
+          }
+        }
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 0,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 0,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 0,
+        "executionTimeMillisEstimate": 0,
+        "works": 1,
+        "advanced": 0,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 0,
+          "executionTimeMillisEstimate": 0,
+          "works": 1,
+          "advanced": 0,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "docsExamined": 0,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 0,
+            "executionTimeMillisEstimate": 0,
+            "works": 1,
+            "advanced": 0,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "keyPattern": {
+              "order_item_id": 1
+            },
+            "indexName": "order_item_id_index",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "order_item_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "order_item_id": [
+                "[360681, 360681]"
+              ]
+            },
+            "keysExamined": 0,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    },
+    "size": 10000,
+    "block": 1,
+    "condition": "indexed",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "order_item_id": 1
+        },
+        "name": "order_item_id_index"
+      }
+    ]
+  },
+  {
+    "workload": "hit",
+    "key": 107751,
+    "query": {
+      "order_item_id": 107751
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "order_item_id": 1
+          },
+          "indexName": "order_item_id_index",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "order_item_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "order_item_id": [
+              "[107751, 107751]"
+            ]
+          }
+        }
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 1,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 1,
+      "totalDocsExamined": 1,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 0,
+        "works": 2,
+        "advanced": 1,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 0,
+          "works": 2,
+          "advanced": 1,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "docsExamined": 1,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 1,
+            "executionTimeMillisEstimate": 0,
+            "works": 2,
+            "advanced": 1,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "keyPattern": {
+              "order_item_id": 1
+            },
+            "indexName": "order_item_id_index",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "order_item_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "order_item_id": [
+                "[107751, 107751]"
+              ]
+            },
+            "keysExamined": 1,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    },
+    "size": 10000,
+    "block": 2,
+    "condition": "indexed",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "order_item_id": 1
+        },
+        "name": "order_item_id_index"
+      }
+    ]
+  },
+  {
+    "workload": "miss",
+    "key": 299225,
+    "query": {
+      "order_item_id": 299225
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "order_item_id": 1
+          },
+          "indexName": "order_item_id_index",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "order_item_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "order_item_id": [
+              "[299225, 299225]"
+            ]
+          }
+        }
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 0,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 0,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 0,
+        "executionTimeMillisEstimate": 0,
+        "works": 1,
+        "advanced": 0,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 0,
+          "executionTimeMillisEstimate": 0,
+          "works": 1,
+          "advanced": 0,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "docsExamined": 0,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 0,
+            "executionTimeMillisEstimate": 0,
+            "works": 1,
+            "advanced": 0,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "keyPattern": {
+              "order_item_id": 1
+            },
+            "indexName": "order_item_id_index",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "order_item_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "order_item_id": [
+                "[299225, 299225]"
+              ]
+            },
+            "keysExamined": 0,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    },
+    "size": 10000,
+    "block": 2,
+    "condition": "indexed",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "order_item_id": 1
+        },
+        "name": "order_item_id_index"
+      }
+    ]
+  },
+  {
+    "workload": "hit",
+    "key": 107751,
+    "query": {
+      "order_item_id": 107751
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "order_item_id": {
+            "$eq": 107751
+          }
+        },
+        "direction": "forward"
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 1,
+      "executionTimeMillis": 5,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 10000,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 3,
+        "works": 10001,
+        "advanced": 1,
+        "needTime": 9999,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "order_item_id": {
+              "$eq": 107751
+            }
+          },
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 3,
+          "works": 10001,
+          "advanced": 1,
+          "needTime": 9999,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "direction": "forward",
+          "docsExamined": 10000
+        }
+      }
+    },
+    "size": 10000,
+    "block": 2,
+    "condition": "baseline",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    ]
+  },
+  {
+    "workload": "miss",
+    "key": 299225,
+    "query": {
+      "order_item_id": 299225
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "order_item_id": {
+            "$eq": 299225
+          }
+        },
+        "direction": "forward"
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 0,
+      "executionTimeMillis": 5,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 10000,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 0,
+        "executionTimeMillisEstimate": 6,
+        "works": 10001,
+        "advanced": 0,
+        "needTime": 10000,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "order_item_id": {
+              "$eq": 299225
+            }
+          },
+          "nReturned": 0,
+          "executionTimeMillisEstimate": 6,
+          "works": 10001,
+          "advanced": 0,
+          "needTime": 10000,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "direction": "forward",
+          "docsExamined": 10000
+        }
+      }
+    },
+    "size": 10000,
+    "block": 2,
+    "condition": "baseline",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    ]
+  },
+  {
+    "workload": "hit",
+    "key": 72756,
+    "query": {
+      "order_item_id": 72756
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "order_item_id": {
+            "$eq": 72756
+          }
+        },
+        "direction": "forward"
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 1,
+      "executionTimeMillis": 5,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 10000,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 0,
+        "works": 10001,
+        "advanced": 1,
+        "needTime": 9999,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "order_item_id": {
+              "$eq": 72756
+            }
+          },
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 0,
+          "works": 10001,
+          "advanced": 1,
+          "needTime": 9999,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "direction": "forward",
+          "docsExamined": 10000
+        }
+      }
+    },
+    "size": 10000,
+    "block": 3,
+    "condition": "baseline",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    ]
+  },
+  {
+    "workload": "miss",
+    "key": 235281,
+    "query": {
+      "order_item_id": 235281
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "order_item_id": {
+            "$eq": 235281
+          }
+        },
+        "direction": "forward"
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 0,
+      "executionTimeMillis": 5,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 10000,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 0,
+        "executionTimeMillisEstimate": 0,
+        "works": 10001,
+        "advanced": 0,
+        "needTime": 10000,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "order_item_id": {
+              "$eq": 235281
+            }
+          },
+          "nReturned": 0,
+          "executionTimeMillisEstimate": 0,
+          "works": 10001,
+          "advanced": 0,
+          "needTime": 10000,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "direction": "forward",
+          "docsExamined": 10000
+        }
+      }
+    },
+    "size": 10000,
+    "block": 3,
+    "condition": "baseline",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    ]
+  },
+  {
+    "workload": "hit",
+    "key": 72756,
+    "query": {
+      "order_item_id": 72756
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "order_item_id": 1
+          },
+          "indexName": "order_item_id_index",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "order_item_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "order_item_id": [
+              "[72756, 72756]"
+            ]
+          }
+        }
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 1,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 1,
+      "totalDocsExamined": 1,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 0,
+        "works": 2,
+        "advanced": 1,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 0,
+          "works": 2,
+          "advanced": 1,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "docsExamined": 1,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 1,
+            "executionTimeMillisEstimate": 0,
+            "works": 2,
+            "advanced": 1,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "keyPattern": {
+              "order_item_id": 1
+            },
+            "indexName": "order_item_id_index",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "order_item_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "order_item_id": [
+                "[72756, 72756]"
+              ]
+            },
+            "keysExamined": 1,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    },
+    "size": 10000,
+    "block": 3,
+    "condition": "indexed",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "order_item_id": 1
+        },
+        "name": "order_item_id_index"
+      }
+    ]
+  },
+  {
+    "workload": "miss",
+    "key": 235281,
+    "query": {
+      "order_item_id": 235281
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "order_item_id": 1
+          },
+          "indexName": "order_item_id_index",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "order_item_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "order_item_id": [
+              "[235281, 235281]"
+            ]
+          }
+        }
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 0,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 0,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 0,
+        "executionTimeMillisEstimate": 0,
+        "works": 1,
+        "advanced": 0,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 0,
+          "executionTimeMillisEstimate": 0,
+          "works": 1,
+          "advanced": 0,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "docsExamined": 0,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 0,
+            "executionTimeMillisEstimate": 0,
+            "works": 1,
+            "advanced": 0,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "keyPattern": {
+              "order_item_id": 1
+            },
+            "indexName": "order_item_id_index",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "order_item_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "order_item_id": [
+                "[235281, 235281]"
+              ]
+            },
+            "keysExamined": 0,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    },
+    "size": 10000,
+    "block": 3,
+    "condition": "indexed",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "order_item_id": 1
+        },
+        "name": "order_item_id_index"
+      }
+    ]
+  },
+  {
+    "workload": "hit",
+    "key": 4455,
+    "query": {
+      "order_item_id": 4455
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "order_item_id": 1
+          },
+          "indexName": "order_item_id_index",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "order_item_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "order_item_id": [
+              "[4455, 4455]"
+            ]
+          }
+        }
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 1,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 1,
+      "totalDocsExamined": 1,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 0,
+        "works": 2,
+        "advanced": 1,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 0,
+          "works": 2,
+          "advanced": 1,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "docsExamined": 1,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 1,
+            "executionTimeMillisEstimate": 0,
+            "works": 2,
+            "advanced": 1,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "keyPattern": {
+              "order_item_id": 1
+            },
+            "indexName": "order_item_id_index",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "order_item_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "order_item_id": [
+                "[4455, 4455]"
+              ]
+            },
+            "keysExamined": 1,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    },
+    "size": 10000,
+    "block": 4,
+    "condition": "indexed",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "order_item_id": 1
+        },
+        "name": "order_item_id_index"
+      }
+    ]
+  },
+  {
+    "workload": "miss",
+    "key": 275398,
+    "query": {
+      "order_item_id": 275398
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "order_item_id": 1
+          },
+          "indexName": "order_item_id_index",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "order_item_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "order_item_id": [
+              "[275398, 275398]"
+            ]
+          }
+        }
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 0,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 0,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 0,
+        "executionTimeMillisEstimate": 0,
+        "works": 1,
+        "advanced": 0,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 0,
+          "executionTimeMillisEstimate": 0,
+          "works": 1,
+          "advanced": 0,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "docsExamined": 0,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 0,
+            "executionTimeMillisEstimate": 0,
+            "works": 1,
+            "advanced": 0,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "keyPattern": {
+              "order_item_id": 1
+            },
+            "indexName": "order_item_id_index",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "order_item_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "order_item_id": [
+                "[275398, 275398]"
+              ]
+            },
+            "keysExamined": 0,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    },
+    "size": 10000,
+    "block": 4,
+    "condition": "indexed",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "order_item_id": 1
+        },
+        "name": "order_item_id_index"
+      }
+    ]
+  },
+  {
+    "workload": "hit",
+    "key": 4455,
+    "query": {
+      "order_item_id": 4455
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "order_item_id": {
+            "$eq": 4455
+          }
+        },
+        "direction": "forward"
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 1,
+      "executionTimeMillis": 5,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 10000,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 5,
+        "works": 10001,
+        "advanced": 1,
+        "needTime": 9999,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "order_item_id": {
+              "$eq": 4455
+            }
+          },
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 5,
+          "works": 10001,
+          "advanced": 1,
+          "needTime": 9999,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "direction": "forward",
+          "docsExamined": 10000
+        }
+      }
+    },
+    "size": 10000,
+    "block": 4,
+    "condition": "baseline",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    ]
+  },
+  {
+    "workload": "miss",
+    "key": 275398,
+    "query": {
+      "order_item_id": 275398
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "order_item_id": {
+            "$eq": 275398
+          }
+        },
+        "direction": "forward"
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 0,
+      "executionTimeMillis": 5,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 10000,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 0,
+        "executionTimeMillisEstimate": 0,
+        "works": 10001,
+        "advanced": 0,
+        "needTime": 10000,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "order_item_id": {
+              "$eq": 275398
+            }
+          },
+          "nReturned": 0,
+          "executionTimeMillisEstimate": 0,
+          "works": 10001,
+          "advanced": 0,
+          "needTime": 10000,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "direction": "forward",
+          "docsExamined": 10000
+        }
+      }
+    },
+    "size": 10000,
+    "block": 4,
+    "condition": "baseline",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    ]
+  },
+  {
+    "workload": "hit",
+    "key": 189509,
+    "query": {
+      "order_item_id": 189509
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "order_item_id": {
+            "$eq": 189509
+          }
+        },
+        "direction": "forward"
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 1,
+      "executionTimeMillis": 27,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 50000,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 13,
+        "works": 50001,
+        "advanced": 1,
+        "needTime": 49999,
+        "needYield": 0,
+        "saveState": 1,
+        "restoreState": 1,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "order_item_id": {
+              "$eq": 189509
+            }
+          },
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 13,
+          "works": 50001,
+          "advanced": 1,
+          "needTime": 49999,
+          "needYield": 0,
+          "saveState": 1,
+          "restoreState": 1,
+          "isEOF": 1,
+          "direction": "forward",
+          "docsExamined": 50000
+        }
+      }
+    },
+    "size": 50000,
+    "block": 1,
+    "condition": "baseline",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    ]
+  },
+  {
+    "workload": "miss",
+    "key": 299492,
+    "query": {
+      "order_item_id": 299492
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "order_item_id": {
+            "$eq": 299492
+          }
+        },
+        "direction": "forward"
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 0,
+      "executionTimeMillis": 27,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 50000,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 0,
+        "executionTimeMillisEstimate": 21,
+        "works": 50001,
+        "advanced": 0,
+        "needTime": 50000,
+        "needYield": 0,
+        "saveState": 1,
+        "restoreState": 1,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "order_item_id": {
+              "$eq": 299492
+            }
+          },
+          "nReturned": 0,
+          "executionTimeMillisEstimate": 21,
+          "works": 50001,
+          "advanced": 0,
+          "needTime": 50000,
+          "needYield": 0,
+          "saveState": 1,
+          "restoreState": 1,
+          "isEOF": 1,
+          "direction": "forward",
+          "docsExamined": 50000
+        }
+      }
+    },
+    "size": 50000,
+    "block": 1,
+    "condition": "baseline",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    ]
+  },
+  {
+    "workload": "hit",
+    "key": 189509,
+    "query": {
+      "order_item_id": 189509
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "order_item_id": 1
+          },
+          "indexName": "order_item_id_index",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "order_item_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "order_item_id": [
+              "[189509, 189509]"
+            ]
+          }
+        }
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 1,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 1,
+      "totalDocsExamined": 1,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 0,
+        "works": 2,
+        "advanced": 1,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 0,
+          "works": 2,
+          "advanced": 1,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "docsExamined": 1,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 1,
+            "executionTimeMillisEstimate": 0,
+            "works": 2,
+            "advanced": 1,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "keyPattern": {
+              "order_item_id": 1
+            },
+            "indexName": "order_item_id_index",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "order_item_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "order_item_id": [
+                "[189509, 189509]"
+              ]
+            },
+            "keysExamined": 1,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    },
+    "size": 50000,
+    "block": 1,
+    "condition": "indexed",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "order_item_id": 1
+        },
+        "name": "order_item_id_index"
+      }
+    ]
+  },
+  {
+    "workload": "miss",
+    "key": 299492,
+    "query": {
+      "order_item_id": 299492
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "order_item_id": 1
+          },
+          "indexName": "order_item_id_index",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "order_item_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "order_item_id": [
+              "[299492, 299492]"
+            ]
+          }
+        }
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 0,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 0,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 0,
+        "executionTimeMillisEstimate": 0,
+        "works": 1,
+        "advanced": 0,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 0,
+          "executionTimeMillisEstimate": 0,
+          "works": 1,
+          "advanced": 0,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "docsExamined": 0,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 0,
+            "executionTimeMillisEstimate": 0,
+            "works": 1,
+            "advanced": 0,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "keyPattern": {
+              "order_item_id": 1
+            },
+            "indexName": "order_item_id_index",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "order_item_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "order_item_id": [
+                "[299492, 299492]"
+              ]
+            },
+            "keysExamined": 0,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    },
+    "size": 50000,
+    "block": 1,
+    "condition": "indexed",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "order_item_id": 1
+        },
+        "name": "order_item_id_index"
+      }
+    ]
+  },
+  {
+    "workload": "hit",
+    "key": 54269,
+    "query": {
+      "order_item_id": 54269
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "order_item_id": 1
+          },
+          "indexName": "order_item_id_index",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "order_item_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "order_item_id": [
+              "[54269, 54269]"
+            ]
+          }
+        }
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 1,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 1,
+      "totalDocsExamined": 1,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 0,
+        "works": 2,
+        "advanced": 1,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 0,
+          "works": 2,
+          "advanced": 1,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "docsExamined": 1,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 1,
+            "executionTimeMillisEstimate": 0,
+            "works": 2,
+            "advanced": 1,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "keyPattern": {
+              "order_item_id": 1
+            },
+            "indexName": "order_item_id_index",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "order_item_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "order_item_id": [
+                "[54269, 54269]"
+              ]
+            },
+            "keysExamined": 1,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    },
+    "size": 50000,
+    "block": 2,
+    "condition": "indexed",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "order_item_id": 1
+        },
+        "name": "order_item_id_index"
+      }
+    ]
+  },
+  {
+    "workload": "miss",
+    "key": 344394,
+    "query": {
+      "order_item_id": 344394
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "order_item_id": 1
+          },
+          "indexName": "order_item_id_index",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "order_item_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "order_item_id": [
+              "[344394, 344394]"
+            ]
+          }
+        }
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 0,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 0,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 0,
+        "executionTimeMillisEstimate": 0,
+        "works": 1,
+        "advanced": 0,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 0,
+          "executionTimeMillisEstimate": 0,
+          "works": 1,
+          "advanced": 0,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "docsExamined": 0,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 0,
+            "executionTimeMillisEstimate": 0,
+            "works": 1,
+            "advanced": 0,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "keyPattern": {
+              "order_item_id": 1
+            },
+            "indexName": "order_item_id_index",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "order_item_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "order_item_id": [
+                "[344394, 344394]"
+              ]
+            },
+            "keysExamined": 0,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    },
+    "size": 50000,
+    "block": 2,
+    "condition": "indexed",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "order_item_id": 1
+        },
+        "name": "order_item_id_index"
+      }
+    ]
+  },
+  {
+    "workload": "hit",
+    "key": 54269,
+    "query": {
+      "order_item_id": 54269
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "order_item_id": {
+            "$eq": 54269
+          }
+        },
+        "direction": "forward"
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 1,
+      "executionTimeMillis": 27,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 50000,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 20,
+        "works": 50001,
+        "advanced": 1,
+        "needTime": 49999,
+        "needYield": 0,
+        "saveState": 1,
+        "restoreState": 1,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "order_item_id": {
+              "$eq": 54269
+            }
+          },
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 19,
+          "works": 50001,
+          "advanced": 1,
+          "needTime": 49999,
+          "needYield": 0,
+          "saveState": 1,
+          "restoreState": 1,
+          "isEOF": 1,
+          "direction": "forward",
+          "docsExamined": 50000
+        }
+      }
+    },
+    "size": 50000,
+    "block": 2,
+    "condition": "baseline",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    ]
+  },
+  {
+    "workload": "miss",
+    "key": 344394,
+    "query": {
+      "order_item_id": 344394
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "order_item_id": {
+            "$eq": 344394
+          }
+        },
+        "direction": "forward"
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 0,
+      "executionTimeMillis": 27,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 50000,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 0,
+        "executionTimeMillisEstimate": 24,
+        "works": 50001,
+        "advanced": 0,
+        "needTime": 50000,
+        "needYield": 0,
+        "saveState": 1,
+        "restoreState": 1,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "order_item_id": {
+              "$eq": 344394
+            }
+          },
+          "nReturned": 0,
+          "executionTimeMillisEstimate": 16,
+          "works": 50001,
+          "advanced": 0,
+          "needTime": 50000,
+          "needYield": 0,
+          "saveState": 1,
+          "restoreState": 1,
+          "isEOF": 1,
+          "direction": "forward",
+          "docsExamined": 50000
+        }
+      }
+    },
+    "size": 50000,
+    "block": 2,
+    "condition": "baseline",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    ]
+  },
+  {
+    "workload": "hit",
+    "key": 179246,
+    "query": {
+      "order_item_id": 179246
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "order_item_id": {
+            "$eq": 179246
+          }
+        },
+        "direction": "forward"
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 1,
+      "executionTimeMillis": 27,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 50000,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 27,
+        "works": 50001,
+        "advanced": 1,
+        "needTime": 49999,
+        "needYield": 0,
+        "saveState": 1,
+        "restoreState": 1,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "order_item_id": {
+              "$eq": 179246
+            }
+          },
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 25,
+          "works": 50001,
+          "advanced": 1,
+          "needTime": 49999,
+          "needYield": 0,
+          "saveState": 1,
+          "restoreState": 1,
+          "isEOF": 1,
+          "direction": "forward",
+          "docsExamined": 50000
+        }
+      }
+    },
+    "size": 50000,
+    "block": 3,
+    "condition": "baseline",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    ]
+  },
+  {
+    "workload": "miss",
+    "key": 232350,
+    "query": {
+      "order_item_id": 232350
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "order_item_id": {
+            "$eq": 232350
+          }
+        },
+        "direction": "forward"
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 0,
+      "executionTimeMillis": 27,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 50000,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 0,
+        "executionTimeMillisEstimate": 19,
+        "works": 50001,
+        "advanced": 0,
+        "needTime": 50000,
+        "needYield": 0,
+        "saveState": 1,
+        "restoreState": 1,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "order_item_id": {
+              "$eq": 232350
+            }
+          },
+          "nReturned": 0,
+          "executionTimeMillisEstimate": 19,
+          "works": 50001,
+          "advanced": 0,
+          "needTime": 50000,
+          "needYield": 0,
+          "saveState": 1,
+          "restoreState": 1,
+          "isEOF": 1,
+          "direction": "forward",
+          "docsExamined": 50000
+        }
+      }
+    },
+    "size": 50000,
+    "block": 3,
+    "condition": "baseline",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    ]
+  },
+  {
+    "workload": "hit",
+    "key": 179246,
+    "query": {
+      "order_item_id": 179246
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "order_item_id": 1
+          },
+          "indexName": "order_item_id_index",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "order_item_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "order_item_id": [
+              "[179246, 179246]"
+            ]
+          }
+        }
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 1,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 1,
+      "totalDocsExamined": 1,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 0,
+        "works": 2,
+        "advanced": 1,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 0,
+          "works": 2,
+          "advanced": 1,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "docsExamined": 1,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 1,
+            "executionTimeMillisEstimate": 0,
+            "works": 2,
+            "advanced": 1,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "keyPattern": {
+              "order_item_id": 1
+            },
+            "indexName": "order_item_id_index",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "order_item_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "order_item_id": [
+                "[179246, 179246]"
+              ]
+            },
+            "keysExamined": 1,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    },
+    "size": 50000,
+    "block": 3,
+    "condition": "indexed",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "order_item_id": 1
+        },
+        "name": "order_item_id_index"
+      }
+    ]
+  },
+  {
+    "workload": "miss",
+    "key": 232350,
+    "query": {
+      "order_item_id": 232350
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "order_item_id": 1
+          },
+          "indexName": "order_item_id_index",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "order_item_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "order_item_id": [
+              "[232350, 232350]"
+            ]
+          }
+        }
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 0,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 0,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 0,
+        "executionTimeMillisEstimate": 0,
+        "works": 1,
+        "advanced": 0,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 0,
+          "executionTimeMillisEstimate": 0,
+          "works": 1,
+          "advanced": 0,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "docsExamined": 0,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 0,
+            "executionTimeMillisEstimate": 0,
+            "works": 1,
+            "advanced": 0,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "keyPattern": {
+              "order_item_id": 1
+            },
+            "indexName": "order_item_id_index",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "order_item_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "order_item_id": [
+                "[232350, 232350]"
+              ]
+            },
+            "keysExamined": 0,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    },
+    "size": 50000,
+    "block": 3,
+    "condition": "indexed",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "order_item_id": 1
+        },
+        "name": "order_item_id_index"
+      }
+    ]
+  },
+  {
+    "workload": "hit",
+    "key": 9159,
+    "query": {
+      "order_item_id": 9159
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "order_item_id": 1
+          },
+          "indexName": "order_item_id_index",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "order_item_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "order_item_id": [
+              "[9159, 9159]"
+            ]
+          }
+        }
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 1,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 1,
+      "totalDocsExamined": 1,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 0,
+        "works": 2,
+        "advanced": 1,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 0,
+          "works": 2,
+          "advanced": 1,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "docsExamined": 1,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 1,
+            "executionTimeMillisEstimate": 0,
+            "works": 2,
+            "advanced": 1,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "keyPattern": {
+              "order_item_id": 1
+            },
+            "indexName": "order_item_id_index",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "order_item_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "order_item_id": [
+                "[9159, 9159]"
+              ]
+            },
+            "keysExamined": 1,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    },
+    "size": 50000,
+    "block": 4,
+    "condition": "indexed",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "order_item_id": 1
+        },
+        "name": "order_item_id_index"
+      }
+    ]
+  },
+  {
+    "workload": "miss",
+    "key": 306567,
+    "query": {
+      "order_item_id": 306567
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "order_item_id": 1
+          },
+          "indexName": "order_item_id_index",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "order_item_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "order_item_id": [
+              "[306567, 306567]"
+            ]
+          }
+        }
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 0,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 0,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 0,
+        "executionTimeMillisEstimate": 0,
+        "works": 1,
+        "advanced": 0,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 0,
+          "executionTimeMillisEstimate": 0,
+          "works": 1,
+          "advanced": 0,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "docsExamined": 0,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 0,
+            "executionTimeMillisEstimate": 0,
+            "works": 1,
+            "advanced": 0,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "keyPattern": {
+              "order_item_id": 1
+            },
+            "indexName": "order_item_id_index",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "order_item_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "order_item_id": [
+                "[306567, 306567]"
+              ]
+            },
+            "keysExamined": 0,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    },
+    "size": 50000,
+    "block": 4,
+    "condition": "indexed",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "order_item_id": 1
+        },
+        "name": "order_item_id_index"
+      }
+    ]
+  },
+  {
+    "workload": "hit",
+    "key": 9159,
+    "query": {
+      "order_item_id": 9159
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "order_item_id": {
+            "$eq": 9159
+          }
+        },
+        "direction": "forward"
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 1,
+      "executionTimeMillis": 28,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 50000,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 12,
+        "works": 50001,
+        "advanced": 1,
+        "needTime": 49999,
+        "needYield": 0,
+        "saveState": 1,
+        "restoreState": 1,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "order_item_id": {
+              "$eq": 9159
+            }
+          },
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 12,
+          "works": 50001,
+          "advanced": 1,
+          "needTime": 49999,
+          "needYield": 0,
+          "saveState": 1,
+          "restoreState": 1,
+          "isEOF": 1,
+          "direction": "forward",
+          "docsExamined": 50000
+        }
+      }
+    },
+    "size": 50000,
+    "block": 4,
+    "condition": "baseline",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    ]
+  },
+  {
+    "workload": "miss",
+    "key": 306567,
+    "query": {
+      "order_item_id": 306567
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "order_item_id": {
+            "$eq": 306567
+          }
+        },
+        "direction": "forward"
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 0,
+      "executionTimeMillis": 27,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 50000,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 0,
+        "executionTimeMillisEstimate": 16,
+        "works": 50001,
+        "advanced": 0,
+        "needTime": 50000,
+        "needYield": 0,
+        "saveState": 1,
+        "restoreState": 1,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "order_item_id": {
+              "$eq": 306567
+            }
+          },
+          "nReturned": 0,
+          "executionTimeMillisEstimate": 16,
+          "works": 50001,
+          "advanced": 0,
+          "needTime": 50000,
+          "needYield": 0,
+          "saveState": 1,
+          "restoreState": 1,
+          "isEOF": 1,
+          "direction": "forward",
+          "docsExamined": 50000
+        }
+      }
+    },
+    "size": 50000,
+    "block": 4,
+    "condition": "baseline",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    ]
+  },
+  {
+    "workload": "hit",
+    "key": 63251,
+    "query": {
+      "order_item_id": 63251
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "order_item_id": {
+            "$eq": 63251
+          }
+        },
+        "direction": "forward"
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 1,
+      "executionTimeMillis": 55,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 100000,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 44,
+        "works": 100001,
+        "advanced": 1,
+        "needTime": 99999,
+        "needYield": 0,
+        "saveState": 3,
+        "restoreState": 3,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "order_item_id": {
+              "$eq": 63251
+            }
+          },
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 44,
+          "works": 100001,
+          "advanced": 1,
+          "needTime": 99999,
+          "needYield": 0,
+          "saveState": 3,
+          "restoreState": 3,
+          "isEOF": 1,
+          "direction": "forward",
+          "docsExamined": 100000
+        }
+      }
+    },
+    "size": 100000,
+    "block": 1,
+    "condition": "baseline",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    ]
+  },
+  {
+    "workload": "miss",
+    "key": 383662,
+    "query": {
+      "order_item_id": 383662
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "order_item_id": {
+            "$eq": 383662
+          }
+        },
+        "direction": "forward"
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 0,
+      "executionTimeMillis": 54,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 100000,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 0,
+        "executionTimeMillisEstimate": 54,
+        "works": 100001,
+        "advanced": 0,
+        "needTime": 100000,
+        "needYield": 0,
+        "saveState": 3,
+        "restoreState": 3,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "order_item_id": {
+              "$eq": 383662
+            }
+          },
+          "nReturned": 0,
+          "executionTimeMillisEstimate": 54,
+          "works": 100001,
+          "advanced": 0,
+          "needTime": 100000,
+          "needYield": 0,
+          "saveState": 3,
+          "restoreState": 3,
+          "isEOF": 1,
+          "direction": "forward",
+          "docsExamined": 100000
+        }
+      }
+    },
+    "size": 100000,
+    "block": 1,
+    "condition": "baseline",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    ]
+  },
+  {
+    "workload": "hit",
+    "key": 63251,
+    "query": {
+      "order_item_id": 63251
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "order_item_id": 1
+          },
+          "indexName": "order_item_id_index",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "order_item_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "order_item_id": [
+              "[63251, 63251]"
+            ]
+          }
+        }
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 1,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 1,
+      "totalDocsExamined": 1,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 0,
+        "works": 2,
+        "advanced": 1,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 0,
+          "works": 2,
+          "advanced": 1,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "docsExamined": 1,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 1,
+            "executionTimeMillisEstimate": 0,
+            "works": 2,
+            "advanced": 1,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "keyPattern": {
+              "order_item_id": 1
+            },
+            "indexName": "order_item_id_index",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "order_item_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "order_item_id": [
+                "[63251, 63251]"
+              ]
+            },
+            "keysExamined": 1,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    },
+    "size": 100000,
+    "block": 1,
+    "condition": "indexed",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "order_item_id": 1
+        },
+        "name": "order_item_id_index"
+      }
+    ]
+  },
+  {
+    "workload": "miss",
+    "key": 383662,
+    "query": {
+      "order_item_id": 383662
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "order_item_id": 1
+          },
+          "indexName": "order_item_id_index",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "order_item_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "order_item_id": [
+              "[383662, 383662]"
+            ]
+          }
+        }
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 0,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 0,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 0,
+        "executionTimeMillisEstimate": 0,
+        "works": 1,
+        "advanced": 0,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 0,
+          "executionTimeMillisEstimate": 0,
+          "works": 1,
+          "advanced": 0,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "docsExamined": 0,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 0,
+            "executionTimeMillisEstimate": 0,
+            "works": 1,
+            "advanced": 0,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "keyPattern": {
+              "order_item_id": 1
+            },
+            "indexName": "order_item_id_index",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "order_item_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "order_item_id": [
+                "[383662, 383662]"
+              ]
+            },
+            "keysExamined": 0,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    },
+    "size": 100000,
+    "block": 1,
+    "condition": "indexed",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "order_item_id": 1
+        },
+        "name": "order_item_id_index"
+      }
+    ]
+  },
+  {
+    "workload": "hit",
+    "key": 69479,
+    "query": {
+      "order_item_id": 69479
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "order_item_id": 1
+          },
+          "indexName": "order_item_id_index",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "order_item_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "order_item_id": [
+              "[69479, 69479]"
+            ]
+          }
+        }
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 1,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 1,
+      "totalDocsExamined": 1,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 0,
+        "works": 2,
+        "advanced": 1,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 0,
+          "works": 2,
+          "advanced": 1,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "docsExamined": 1,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 1,
+            "executionTimeMillisEstimate": 0,
+            "works": 2,
+            "advanced": 1,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "keyPattern": {
+              "order_item_id": 1
+            },
+            "indexName": "order_item_id_index",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "order_item_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "order_item_id": [
+                "[69479, 69479]"
+              ]
+            },
+            "keysExamined": 1,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    },
+    "size": 100000,
+    "block": 2,
+    "condition": "indexed",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "order_item_id": 1
+        },
+        "name": "order_item_id_index"
+      }
+    ]
+  },
+  {
+    "workload": "miss",
+    "key": 292800,
+    "query": {
+      "order_item_id": 292800
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "order_item_id": 1
+          },
+          "indexName": "order_item_id_index",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "order_item_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "order_item_id": [
+              "[292800, 292800]"
+            ]
+          }
+        }
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 0,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 0,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 0,
+        "executionTimeMillisEstimate": 0,
+        "works": 1,
+        "advanced": 0,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 0,
+          "executionTimeMillisEstimate": 0,
+          "works": 1,
+          "advanced": 0,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "docsExamined": 0,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 0,
+            "executionTimeMillisEstimate": 0,
+            "works": 1,
+            "advanced": 0,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "keyPattern": {
+              "order_item_id": 1
+            },
+            "indexName": "order_item_id_index",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "order_item_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "order_item_id": [
+                "[292800, 292800]"
+              ]
+            },
+            "keysExamined": 0,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    },
+    "size": 100000,
+    "block": 2,
+    "condition": "indexed",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "order_item_id": 1
+        },
+        "name": "order_item_id_index"
+      }
+    ]
+  },
+  {
+    "workload": "hit",
+    "key": 69479,
+    "query": {
+      "order_item_id": 69479
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "order_item_id": {
+            "$eq": 69479
+          }
+        },
+        "direction": "forward"
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 1,
+      "executionTimeMillis": 55,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 100000,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 38,
+        "works": 100001,
+        "advanced": 1,
+        "needTime": 99999,
+        "needYield": 0,
+        "saveState": 3,
+        "restoreState": 3,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "order_item_id": {
+              "$eq": 69479
+            }
+          },
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 36,
+          "works": 100001,
+          "advanced": 1,
+          "needTime": 99999,
+          "needYield": 0,
+          "saveState": 3,
+          "restoreState": 3,
+          "isEOF": 1,
+          "direction": "forward",
+          "docsExamined": 100000
+        }
+      }
+    },
+    "size": 100000,
+    "block": 2,
+    "condition": "baseline",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    ]
+  },
+  {
+    "workload": "miss",
+    "key": 292800,
+    "query": {
+      "order_item_id": 292800
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "order_item_id": {
+            "$eq": 292800
+          }
+        },
+        "direction": "forward"
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 0,
+      "executionTimeMillis": 54,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 100000,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 0,
+        "executionTimeMillisEstimate": 53,
+        "works": 100001,
+        "advanced": 0,
+        "needTime": 100000,
+        "needYield": 0,
+        "saveState": 3,
+        "restoreState": 3,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "order_item_id": {
+              "$eq": 292800
+            }
+          },
+          "nReturned": 0,
+          "executionTimeMillisEstimate": 53,
+          "works": 100001,
+          "advanced": 0,
+          "needTime": 100000,
+          "needYield": 0,
+          "saveState": 3,
+          "restoreState": 3,
+          "isEOF": 1,
+          "direction": "forward",
+          "docsExamined": 100000
+        }
+      }
+    },
+    "size": 100000,
+    "block": 2,
+    "condition": "baseline",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    ]
+  },
+  {
+    "workload": "hit",
+    "key": 93905,
+    "query": {
+      "order_item_id": 93905
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "order_item_id": {
+            "$eq": 93905
+          }
+        },
+        "direction": "forward"
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 1,
+      "executionTimeMillis": 56,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 100000,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 42,
+        "works": 100001,
+        "advanced": 1,
+        "needTime": 99999,
+        "needYield": 0,
+        "saveState": 2,
+        "restoreState": 2,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "order_item_id": {
+              "$eq": 93905
+            }
+          },
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 42,
+          "works": 100001,
+          "advanced": 1,
+          "needTime": 99999,
+          "needYield": 0,
+          "saveState": 2,
+          "restoreState": 2,
+          "isEOF": 1,
+          "direction": "forward",
+          "docsExamined": 100000
+        }
+      }
+    },
+    "size": 100000,
+    "block": 3,
+    "condition": "baseline",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    ]
+  },
+  {
+    "workload": "miss",
+    "key": 346745,
+    "query": {
+      "order_item_id": 346745
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "order_item_id": {
+            "$eq": 346745
+          }
+        },
+        "direction": "forward"
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 0,
+      "executionTimeMillis": 55,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 100000,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 0,
+        "executionTimeMillisEstimate": 55,
+        "works": 100001,
+        "advanced": 0,
+        "needTime": 100000,
+        "needYield": 0,
+        "saveState": 3,
+        "restoreState": 3,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "order_item_id": {
+              "$eq": 346745
+            }
+          },
+          "nReturned": 0,
+          "executionTimeMillisEstimate": 46,
+          "works": 100001,
+          "advanced": 0,
+          "needTime": 100000,
+          "needYield": 0,
+          "saveState": 3,
+          "restoreState": 3,
+          "isEOF": 1,
+          "direction": "forward",
+          "docsExamined": 100000
+        }
+      }
+    },
+    "size": 100000,
+    "block": 3,
+    "condition": "baseline",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    ]
+  },
+  {
+    "workload": "hit",
+    "key": 93905,
+    "query": {
+      "order_item_id": 93905
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "order_item_id": 1
+          },
+          "indexName": "order_item_id_index",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "order_item_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "order_item_id": [
+              "[93905, 93905]"
+            ]
+          }
+        }
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 1,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 1,
+      "totalDocsExamined": 1,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 0,
+        "works": 2,
+        "advanced": 1,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 0,
+          "works": 2,
+          "advanced": 1,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "docsExamined": 1,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 1,
+            "executionTimeMillisEstimate": 0,
+            "works": 2,
+            "advanced": 1,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "keyPattern": {
+              "order_item_id": 1
+            },
+            "indexName": "order_item_id_index",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "order_item_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "order_item_id": [
+                "[93905, 93905]"
+              ]
+            },
+            "keysExamined": 1,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    },
+    "size": 100000,
+    "block": 3,
+    "condition": "indexed",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "order_item_id": 1
+        },
+        "name": "order_item_id_index"
+      }
+    ]
+  },
+  {
+    "workload": "miss",
+    "key": 346745,
+    "query": {
+      "order_item_id": 346745
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "order_item_id": 1
+          },
+          "indexName": "order_item_id_index",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "order_item_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "order_item_id": [
+              "[346745, 346745]"
+            ]
+          }
+        }
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 0,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 0,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 0,
+        "executionTimeMillisEstimate": 0,
+        "works": 1,
+        "advanced": 0,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 0,
+          "executionTimeMillisEstimate": 0,
+          "works": 1,
+          "advanced": 0,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "docsExamined": 0,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 0,
+            "executionTimeMillisEstimate": 0,
+            "works": 1,
+            "advanced": 0,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "keyPattern": {
+              "order_item_id": 1
+            },
+            "indexName": "order_item_id_index",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "order_item_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "order_item_id": [
+                "[346745, 346745]"
+              ]
+            },
+            "keysExamined": 0,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    },
+    "size": 100000,
+    "block": 3,
+    "condition": "indexed",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "order_item_id": 1
+        },
+        "name": "order_item_id_index"
+      }
+    ]
+  },
+  {
+    "workload": "hit",
+    "key": 180524,
+    "query": {
+      "order_item_id": 180524
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "order_item_id": 1
+          },
+          "indexName": "order_item_id_index",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "order_item_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "order_item_id": [
+              "[180524, 180524]"
+            ]
+          }
+        }
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 1,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 1,
+      "totalDocsExamined": 1,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 0,
+        "works": 2,
+        "advanced": 1,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 0,
+          "works": 2,
+          "advanced": 1,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "docsExamined": 1,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 1,
+            "executionTimeMillisEstimate": 0,
+            "works": 2,
+            "advanced": 1,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "keyPattern": {
+              "order_item_id": 1
+            },
+            "indexName": "order_item_id_index",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "order_item_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "order_item_id": [
+                "[180524, 180524]"
+              ]
+            },
+            "keysExamined": 1,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    },
+    "size": 100000,
+    "block": 4,
+    "condition": "indexed",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "order_item_id": 1
+        },
+        "name": "order_item_id_index"
+      }
+    ]
+  },
+  {
+    "workload": "miss",
+    "key": 316698,
+    "query": {
+      "order_item_id": 316698
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "order_item_id": 1
+          },
+          "indexName": "order_item_id_index",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "order_item_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "order_item_id": [
+              "[316698, 316698]"
+            ]
+          }
+        }
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 0,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 0,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 0,
+        "executionTimeMillisEstimate": 0,
+        "works": 1,
+        "advanced": 0,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 0,
+          "executionTimeMillisEstimate": 0,
+          "works": 1,
+          "advanced": 0,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "docsExamined": 0,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 0,
+            "executionTimeMillisEstimate": 0,
+            "works": 1,
+            "advanced": 0,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "keyPattern": {
+              "order_item_id": 1
+            },
+            "indexName": "order_item_id_index",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "order_item_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "order_item_id": [
+                "[316698, 316698]"
+              ]
+            },
+            "keysExamined": 0,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    },
+    "size": 100000,
+    "block": 4,
+    "condition": "indexed",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "order_item_id": 1
+        },
+        "name": "order_item_id_index"
+      }
+    ]
+  },
+  {
+    "workload": "hit",
+    "key": 180524,
+    "query": {
+      "order_item_id": 180524
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "order_item_id": {
+            "$eq": 180524
+          }
+        },
+        "direction": "forward"
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 1,
+      "executionTimeMillis": 55,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 100000,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 53,
+        "works": 100001,
+        "advanced": 1,
+        "needTime": 99999,
+        "needYield": 0,
+        "saveState": 3,
+        "restoreState": 3,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "order_item_id": {
+              "$eq": 180524
+            }
+          },
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 47,
+          "works": 100001,
+          "advanced": 1,
+          "needTime": 99999,
+          "needYield": 0,
+          "saveState": 3,
+          "restoreState": 3,
+          "isEOF": 1,
+          "direction": "forward",
+          "docsExamined": 100000
+        }
+      }
+    },
+    "size": 100000,
+    "block": 4,
+    "condition": "baseline",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    ]
+  },
+  {
+    "workload": "miss",
+    "key": 316698,
+    "query": {
+      "order_item_id": 316698
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "order_item_id": {
+            "$eq": 316698
+          }
+        },
+        "direction": "forward"
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 0,
+      "executionTimeMillis": 56,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 100000,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 0,
+        "executionTimeMillisEstimate": 56,
+        "works": 100001,
+        "advanced": 0,
+        "needTime": 100000,
+        "needYield": 0,
+        "saveState": 3,
+        "restoreState": 3,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "order_item_id": {
+              "$eq": 316698
+            }
+          },
+          "nReturned": 0,
+          "executionTimeMillisEstimate": 56,
+          "works": 100001,
+          "advanced": 0,
+          "needTime": 100000,
+          "needYield": 0,
+          "saveState": 3,
+          "restoreState": 3,
+          "isEOF": 1,
+          "direction": "forward",
+          "docsExamined": 100000
+        }
+      }
+    },
+    "size": 100000,
+    "block": 4,
+    "condition": "baseline",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    ]
+  }
+]

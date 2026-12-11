@@ -1,0 +1,44 @@
+{
+  "status": "complete",
+  "utc_started": "2026-11-17T10:52:26.384698+00:00",
+  "database": "public_indexing_experiment",
+  "server_version": "8.0.37",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "pymongo": "4.20.0",
+  "os": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "cpu": "x86_64",
+  "sizes": [
+    10000,
+    50000,
+    100000
+  ],
+  "seed": 2102,
+  "blocks": 4,
+  "queries_per_workload_per_block": 30,
+  "warmups_per_workload_per_condition": 5,
+  "pause_seconds": 0.2,
+  "projection": {
+    "_id": 0
+  },
+  "read_preference": "primary",
+  "cache_protocol": "warm-up; caches not flushed; shared cloud resources uncontrolled",
+  "note": "Colab hosted CPU runtime; Atlas Free; AWS Singapore; runtime location unverified; PUBLIC KAGGLE DATA; MAIN RUN",
+  "result_semantics": "hit=exact public source row, miss=empty",
+  "dataset": {
+    "source_url": "https://www.kaggle.com/datasets/generaterealdata/synthetic-ecommerce-database",
+    "publisher": "GenerateRealData",
+    "licence": "CC BY 4.0",
+    "table": "order_items.csv",
+    "csv_sha256": "4c2c1bfdba89013ab2d8e295605d0f9a250e72334a7c7eb143c3b7e3a7c6157b",
+    "source_rows": 200000,
+    "sampling_seed": 2102,
+    "selection_sha256": {
+      "10000": "220a89f96a395400a90191ab5f4d6131fd8061fc7fc6928b8ea1382c3a9807d6",
+      "50000": "8735354436ff14f0e0799bd24d13833c1d3d33e05f3f1a5eaa7380d97fa82168",
+      "100000": "1197daf8b519f5b290cd2100c588d9e42448e27a62e25739f14a4ecbfd35a2df"
+    }
+  },
+  "lookup_field": "order_item_id",
+  "index_name": "order_item_id_index",
+  "utc_completed": "2026-11-17T11:04:32.166843+00:00"
+}
