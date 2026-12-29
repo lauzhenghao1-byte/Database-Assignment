@@ -9,6 +9,8 @@ Authors: Lau Zheng Hao (23137771) and Ng Saey Hong (22052021).
 | Path | What it is |
 |---|---|
 | `MongoDB_Indexing.ipynb` | The complete experiment for Google Colab, saved with the outputs of the pilot and main runs used in the report: dataset download and checksum, validation, import into MongoDB Atlas, pilot run, main run, results tables and charts, and download of the results. |
+| `Analysis_and_Figures.ipynb` | Checks the dataset and the saved results, and draws Figs. 2–10 of the report. It reads the saved files only, so it needs no Atlas account. |
+| `figures/` | Figs. 2–10 as drawn by that notebook (300 dpi). |
 | `results/run-20261117T105226-384259Z.zip` | The run folder as downloaded from Colab by notebook section 12 (SHA-256 `cd8d969d4e2657c5d96f8a2c4fc427f70664cbf0c7e93756c706831cb7db1828`). |
 | `results/run-20261117T105226-384259Z/` | The files extracted from that ZIP: the complete output of the main run reported in the paper (details below). |
 | `screenshots/` | Screenshots of the notebook's actual execution in Google Colab (see [Execution evidence](#execution-evidence)). |
@@ -41,6 +43,10 @@ The experiment runs in Google Colab against a MongoDB Atlas cluster. You need a 
 9. **Section 12** downloads the run folder as a ZIP file.
 
 Timings depend on the network and on the shared Atlas free tier, so a new run gives slightly different latencies. The documents-examined counts and the query plans should be identical.
+
+## How to check the results and redraw the figures
+
+Open <https://colab.research.google.com/github/lauzhenghao1-byte/Database-Assignment/blob/main/Analysis_and_Figures.ipynb> and choose *Runtime → Run all*. The notebook downloads the dataset from Kaggle and the saved run from this repository. It prints PASS or FAIL for each check and stops if one fails.
 
 ## Main results
 
